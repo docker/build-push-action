@@ -3,7 +3,7 @@ set -eu
 
 SCRIPT_DIR=$(cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd)
 
-: "${NEXUS_VERSION:=3.47.1}"
+: "${NEXUS_VERSION:?must be set}"
 : "${NEXUS_HOST:=localhost}"
 : "${NEXUS_PORT:=8081}"
 : "${NEXUS_REGISTRY_PORT:=8082}"

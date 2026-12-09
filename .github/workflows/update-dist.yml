@@ -11,12 +11,13 @@ on:
   pull_request:
     types:
       - opened
+      - reopened
       - synchronize
 
 jobs:
   update-dist:
-    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == github.event.pull_request.head.repo.full_name
-    runs-on: ubuntu-latest
+    if: github.actor == 'renovate[bot]' && github.event.pull_request.user.login == 'renovate[bot]' && github.repository == github.event.pull_request.head.repo.full_name
+    runs-on: ubuntu-26.04
     steps:
       -
         name: GitHub auth token from GitHub App
@@ -32,7 +33,7 @@ jobs:
         name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.ref }}
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           token: ${{ steps.docker-read-app.outputs.token }}
       -
@@ -43,6 +44,8 @@ jobs:
           targets: build
       -
         name: Commit and push dist
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           if [ -n "$(git status --porcelain -- dist)" ]; then
             (
@@ -50,8 +53,8 @@ jobs:
               git config user.name "github-actions[bot]"
               git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
               git add dist
-              git commit -m "[dependabot skip] chore: update generated content"
-              git push
+              git commit -m "chore: update generated content"
+              git push origin "HEAD:refs/heads/$HEAD_REF"
             )
           else
             echo "No changes in dist"

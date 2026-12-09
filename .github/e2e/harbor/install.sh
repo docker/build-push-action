@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 
-: "${HARBOR_VERSION:=v2.7.0}"
+: "${HARBOR_VERSION:?must be set}"
 : "${HARBOR_HOST:=localhost}"
 : "${HARBOR_PORT:=49154}"
 : "${REGISTRY_USER:=admin}"

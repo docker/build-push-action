@@ -1,0 +1,74 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigestsToSemver",
+    "helpers:githubDigestChangelogs",
+    ":gitSignOff"
+  ],
+  "enabledManagers": ["github-actions", "npm", "custom.regex"],
+  "prHourlyLimit": 0,
+  "minimumReleaseAge": "2 days",
+  "internalChecksFilter": "strict",
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "commitMessageSuffix": ""
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["at any time"]
+  },
+  "labels": ["dependencies", "bot"],
+  "semanticCommits": "disabled",
+  "commitMessagePrefix": "deps{{#if isVulnerabilityAlert}}(security){{/if}}:",
+  // Allow Renovate to rebase branches containing bundle commits from update-dist.
+  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [".github/workflows/.e2e-run.yml"],
+      "matchStrings": [
+        "renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)[ \\t]*\\r?\\n[ \\t]*\\w+_VERSION: (?<currentValue>\\S+)"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      // Raise the lower bound in package.json and use the npm commit scope.
+      "matchManagers": ["npm"],
+      "rangeStrategy": "bump",
+      "commitMessagePrefix": "deps(npm{{#if isVulnerabilityAlert}},security{{/if}}):"
+    },
+    {
+      // Use the CI commit scope for GitHub Actions updates.
+      "matchManagers": ["github-actions"],
+      "commitMessagePrefix": "deps(ci{{#if isVulnerabilityAlert}},security{{/if}}):"
+    },
+    {
+      // Pick up actions published by the Docker organization immediately.
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "matchPackageNames": ["docker/*"],
+      "minimumReleaseAge": null
+    },
+    {
+      // Keep direct dev dependency upgrades manual so related tools can move together.
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "enabled": false
+    },
+    {
+      // Pick up toolkit releases immediately, matching Yarn's release-age exemption.
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@docker/actions-toolkit"],
+      "minimumReleaseAge": null
+    },
+    {
+      // Show the dependency and both versions in bump titles, omitting leading v prefixes.
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "commitMessageAction": "bump",
+      "commitMessageTopic": "{{{depName}}}",
+      "commitMessageExtra": "from {{{replace '^v' '' currentValue}}} to {{{replace '^v' '' newValue}}}"
+    }
+  ]
+}

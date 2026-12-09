@@ -32,7 +32,7 @@ env:
 
 jobs:
   minimal:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -53,7 +53,7 @@ jobs:
           file: ./test/Dockerfile
 
   git-context:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     services:
       registry:
         image: registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
@@ -102,7 +102,7 @@ jobs:
           fi
 
   git-context-query:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     env:
       BUILDX_SEND_GIT_QUERY_AS_INPUT: true
     services:
@@ -153,7 +153,7 @@ jobs:
           fi
 
   git-context-secret:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     services:
       registry:
         image: registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
@@ -212,7 +212,7 @@ jobs:
           fi
 
   path-context:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     services:
       registry:
         image: registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
@@ -259,7 +259,7 @@ jobs:
           fi
 
   example:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     env:
       DOCKER_IMAGE: localhost:5000/name/app
     services:
@@ -322,7 +322,7 @@ jobs:
           docker buildx imagetools inspect ${{ env.DOCKER_IMAGE }}:${{ steps.meta.outputs.version }} --format '{{json .}}'
 
   error:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -348,7 +348,7 @@ jobs:
           fi
 
   error-buildx:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -383,7 +383,7 @@ jobs:
           fi
 
   docker-driver:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     services:
       registry:
         image: registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
@@ -404,7 +404,7 @@ jobs:
           tags: localhost:5000/name/app:latest
 
   export-docker:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -423,7 +423,7 @@ jobs:
           docker image inspect myimage:latest
 
   secret:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -446,7 +446,7 @@ jobs:
             INVALID_SECRET=
 
   secret-files:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -469,7 +469,7 @@ jobs:
             INVALID_SECRET=
 
   secret-envs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -494,7 +494,7 @@ jobs:
             INVALID_SECRET=
 
   network:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -518,7 +518,7 @@ jobs:
           network: host
 
   shm-size:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -540,7 +540,7 @@ jobs:
           shm-size: 2g
 
   ulimit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -565,7 +565,7 @@ jobs:
             nproc=3
 
   cgroup-parent:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -588,7 +588,7 @@ jobs:
           cgroup-parent: foo
 
   add-hosts:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -613,7 +613,7 @@ jobs:
             foo:10.0.0.1
 
   no-cache-filters:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -637,7 +637,7 @@ jobs:
           cache-to: type=gha,scope=nocachefilter,mode=max
 
   attests-compat:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -671,7 +671,7 @@ jobs:
           outputs: type=cacheonly
 
   provenance:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -731,7 +731,7 @@ jobs:
           cat /tmp/buildx-build/provenance.json | jq
 
   sbom:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -785,7 +785,7 @@ jobs:
           cat /tmp/buildx-build/sbom.spdx.json | jq
 
   multi:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -839,7 +839,7 @@ jobs:
           fi
 
   digest:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     env:
       DOCKER_IMAGE: localhost:5000/name/app
     strategy:
@@ -930,7 +930,7 @@ jobs:
           docker image inspect ${{ steps.docker_build.outputs.imageid }}
 
   registry-cache:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     services:
       registry:
         image: registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
@@ -979,7 +979,7 @@ jobs:
           fi
 
   github-cache:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     services:
       registry:
         image: registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
@@ -1020,7 +1020,7 @@ jobs:
           docker buildx imagetools inspect localhost:5000/name/app:1.0.0 --format '{{json .}}'
 
   local-cache:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     services:
       registry:
         image: registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
@@ -1077,7 +1077,7 @@ jobs:
           mv /tmp/.buildx-cache-new /tmp/.buildx-cache
 
   standalone:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -1106,7 +1106,7 @@ jobs:
           file: ./test/Dockerfile
 
   named-context-pin:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -1128,7 +1128,7 @@ jobs:
             alpine=docker-image://alpine:edge
 
   named-context-docker:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -1157,7 +1157,7 @@ jobs:
             base=docker-image://my-base-image:local
 
   named-context-container:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     services:
       registry:
         image: registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
@@ -1193,7 +1193,7 @@ jobs:
             alpine=docker-image://localhost:5000/my-base-image:latest
 
   docker-config-malformed:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -1210,7 +1210,7 @@ jobs:
           context: ./test
 
   proxy-docker-config:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     services:
       squid-proxy:
         image: ubuntu/squid:latest@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
@@ -1247,7 +1247,7 @@ jobs:
           file: ./test/proxy.Dockerfile
 
   proxy-buildkitd:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     services:
       squid-proxy:
         image: ubuntu/squid:latest@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
@@ -1281,7 +1281,7 @@ jobs:
           file: ./test/Dockerfile
 
   annotations:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     env:
       DOCKER_IMAGE: localhost:5000/name/app
     services:
@@ -1333,7 +1333,7 @@ jobs:
           docker buildx imagetools inspect ${{ env.DOCKER_IMAGE }}:${{ steps.meta.outputs.version }} --format '{{json .}}'
 
   multi-output:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     services:
       registry:
         image: registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
@@ -1382,7 +1382,7 @@ jobs:
           tree -nh /tmp/oci-out
 
   load-and-push:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     services:
       registry:
         image: registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
@@ -1423,7 +1423,7 @@ jobs:
           docker image inspect localhost:5000/name/app:latest
 
   summary-disable:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -1446,7 +1446,7 @@ jobs:
           DOCKER_BUILD_SUMMARY: false
 
   summary-not-supported:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -1467,7 +1467,7 @@ jobs:
           file: ./test/Dockerfile
 
   record-upload-disable:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -1490,7 +1490,7 @@ jobs:
           DOCKER_BUILD_RECORD_UPLOAD: false
 
   record-retention-days:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -1519,7 +1519,7 @@ jobs:
           DOCKER_BUILD_RECORD_RETENTION_DAYS: ${{ matrix.days }}
 
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -1546,7 +1546,7 @@ jobs:
           file: ./test/lint.Dockerfile
 
   annotations-disabled:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -1568,7 +1568,7 @@ jobs:
           DOCKER_BUILD_CHECKS_ANNOTATIONS: false
 
   call-check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -1598,7 +1598,7 @@ jobs:
           fi
 
   no-default-attestations:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
