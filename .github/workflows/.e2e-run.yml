@@ -30,7 +30,7 @@ on:
 
 env:
   # renovate: datasource=github-releases depName=goharbor/harbor
-  HARBOR_VERSION: v2.13.2
+  HARBOR_VERSION: v2.16.0
   # renovate: datasource=docker depName=sonatype/nexus3
   NEXUS_VERSION: 3.47.1
   # renovate: datasource=docker depName=registry
