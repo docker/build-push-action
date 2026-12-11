@@ -18,13 +18,14 @@ jobs:
   update-dist:
     if: github.actor == 'renovate[bot]' && github.event.pull_request.user.login == 'renovate[bot]' && github.repository == github.event.pull_request.head.repo.full_name
     runs-on: ubuntu-26.04
+    environment: update-dist # secrets are gated by this environment
     steps:
       -
         name: GitHub auth token from GitHub App
         id: docker-read-app
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
         with:
-          app-id: ${{ secrets.GHACTIONS_REPO_WRITE_APP_ID }}
+          client-id: ${{ secrets.GHACTIONS_REPO_WRITE_APP_ID }}
           private-key: ${{ secrets.GHACTIONS_REPO_WRITE_APP_PRIVATE_KEY }}
           owner: docker
           repositories: build-push-action
