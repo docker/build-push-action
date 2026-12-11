@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 
-: "${DISTRIBUTION_VERSION:=2}"
+: "${DISTRIBUTION_VERSION:?must be set}"
 : "${DISTRIBUTION_HOST:=localhost}"
 : "${DISTRIBUTION_PORT:=8080}"
 
