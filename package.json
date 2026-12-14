@@ -24,26 +24,26 @@
   "license": "Apache-2.0",
   "packageManager": "yarn@4.15.0",
   "dependencies": {
-    "@actions/core": "^3.0.1",
+    "@actions/core": "3.0.1",
     "@docker/actions-toolkit": "0.100.0",
-    "handlebars": "^4.7.9"
+    "handlebars": "4.7.9"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@types/node": "^24.19.5",
-    "@typescript-eslint/eslint-plugin": "^8.75.0",
-    "@typescript-eslint/parser": "^8.75.0",
-    "@vitest/coverage-v8": "^5.1.2",
-    "@vitest/eslint-plugin": "^1.6.28",
-    "esbuild": "^0.28.2",
-    "eslint": "^10.17.0",
-    "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-prettier": "^5.5.7",
-    "generate-license-file": "^4.2.5",
-    "globals": "^17.15.0",
-    "prettier": "^3.10.3",
-    "typescript": "~6.0.3",
-    "vite": "^8.4.3",
-    "vitest": "^5.1.2"
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "@typescript-eslint/eslint-plugin": "8.75.0",
+    "@typescript-eslint/parser": "8.75.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/eslint-plugin": "1.6.28",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-prettier": "5.5.7",
+    "generate-license-file": "4.2.5",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "vite": "8.4.3",
+    "vitest": "5.1.2"
   }
 }
