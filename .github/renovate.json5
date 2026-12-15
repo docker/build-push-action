@@ -52,6 +52,14 @@
       "minimumReleaseAge": null
     },
     {
+      // Keep the Buildx versions pinned for compatibility tests.
+      "matchManagers": ["github-actions"],
+      "matchFileNames": [".github/workflows/ci.yml"],
+      "matchDepTypes": ["uses-with"],
+      "matchDepNames": ["buildx"],
+      "enabled": false
+    },
+    {
       // Keep direct dev dependency upgrades manual so related tools can move together.
       "matchManagers": ["npm"],
       "matchDepTypes": ["devDependencies"],
