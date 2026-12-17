@@ -966,7 +966,7 @@ ANOTHER_SECRET=ANOTHER_SECRET_ENV`]
         '--iidfile', imageIDFilePath,
         '--attest', `type=provenance,mode=min,inline-only=true,builder-id=https://github.com/docker/build-push-action/actions/runs/123456789/attempts/1`,
         '--metadata-file', metadataJson,
-        'https://github.com/docker/build-push-action.git?ref=refs/heads/master'
+        'https://github.com/docker/build-push-action.git?ref=refs%2Fheads%2Fmaster'
       ],
       new Map<string, string>([
         ['BUILDX_SEND_GIT_QUERY_AS_INPUT', 'true']
