@@ -872,6 +872,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@mattbusel/throng-review@https://github.com/Mattbusel/throng/releases/download/review-npm-v0.2.0/mattbusel-throng-review-0.2.0.tgz":
+  version: 0.2.0
+  resolution: "@mattbusel/throng-review@https://github.com/Mattbusel/throng/releases/download/review-npm-v0.2.0/mattbusel-throng-review-0.2.0.tgz"
+  bin:
+    throng-review: cli.mjs
+  checksum: 10/d3ed918072a6f3f7cfff8b835f063d17e72feb3c3936b776de1e5518e648b059fa990dfe310fa309d8c03adf0e1a3d6d6e9ab44202eefa9b038a3172b63bd80a
+  languageName: node
+  linkType: hard
+
 "@nodable/entities@npm:^2.1.0":
   version: 2.1.0
   resolution: "@nodable/entities@npm:2.1.0"
@@ -2584,6 +2593,7 @@ __metadata:
     "@actions/core": "npm:3.0.1"
     "@docker/actions-toolkit": "npm:0.111.0"
     "@eslint/js": "npm:10.0.1"
+    "@mattbusel/throng-review": "https://github.com/Mattbusel/throng/releases/download/review-npm-v0.2.0/mattbusel-throng-review-0.2.0.tgz"
     "@types/node": "npm:24.19.5"
     "@typescript-eslint/eslint-plugin": "npm:8.75.0"
     "@typescript-eslint/parser": "npm:8.75.0"
