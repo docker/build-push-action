@@ -56,7 +56,7 @@ jobs:
     runs-on: ubuntu-26.04
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -107,7 +107,7 @@ jobs:
       BUILDX_SEND_GIT_QUERY_AS_INPUT: true
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -156,7 +156,7 @@ jobs:
     runs-on: ubuntu-26.04
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -215,7 +215,7 @@ jobs:
     runs-on: ubuntu-26.04
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -264,7 +264,7 @@ jobs:
       DOCKER_IMAGE: localhost:5000/name/app
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -386,7 +386,7 @@ jobs:
     runs-on: ubuntu-26.04
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -690,7 +690,7 @@ jobs:
             attr: ''
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -742,7 +742,7 @@ jobs:
             output: /tmp/buildx-build
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -794,7 +794,7 @@ jobs:
           - multi-sudo
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -863,7 +863,7 @@ jobs:
             push: true
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -933,7 +933,7 @@ jobs:
     runs-on: ubuntu-26.04
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -982,7 +982,7 @@ jobs:
     runs-on: ubuntu-26.04
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -1023,7 +1023,7 @@ jobs:
     runs-on: ubuntu-26.04
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -1160,7 +1160,7 @@ jobs:
     runs-on: ubuntu-26.04
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -1286,7 +1286,7 @@ jobs:
       DOCKER_IMAGE: localhost:5000/name/app
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -1336,7 +1336,7 @@ jobs:
     runs-on: ubuntu-26.04
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
@@ -1385,7 +1385,7 @@ jobs:
     runs-on: ubuntu-26.04
     services:
       registry:
-        image: registry:3.1.4@sha256:478f5cb50b0be69cec368703677c25cfc92f69b47dc35ad0d79f797f461f00d2
+        image: registry:3.1.4@sha256:5899cc96578f6bebce9d7cf8a910ced5f15b42ca5914544d2552ba8e89cfb92a
         ports:
           - 5000:5000
     steps:
