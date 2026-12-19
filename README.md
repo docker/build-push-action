@@ -296,9 +296,19 @@ The following outputs are available:
 | Name                                 | Type   | Default | Description                                                                                                                                                                                                                                                        |
 |--------------------------------------|--------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `DOCKER_BUILD_CHECKS_ANNOTATIONS`    | Bool   | `true`  | If `false`, GitHub annotations are not generated for [build checks](https://docs.docker.com/build/checks/)                                                                                                                                                         |
+| `DOCKER_BUILD_CHECKS_DIFF`           | String |         | Path to a local Git diff. For Dockerfiles in that diff, annotate added lines only. |
 | `DOCKER_BUILD_SUMMARY`               | Bool   | `true`  | If `false`, [build summary](https://docs.docker.com/build/ci/github-actions/build-summary/) generation is disabled                                                                                                                                                 |
 | `DOCKER_BUILD_RECORD_UPLOAD`         | Bool   | `true`  | If `false`, build record upload as [GitHub artifact](https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts) is disabled                                                                                                            |
 | `DOCKER_BUILD_RECORD_RETENTION_DAYS` | Number |         | Duration after which build record artifact will expire in days. Defaults to repository/org [retention settings](https://docs.github.com/en/actions/learn-github-actions/usage-limits-billing-and-administration#artifact-and-log-retention-policy) if unset or `0` |
+
+To focus build check annotations on edits to an existing Dockerfile, create a
+patch before the build and set `DOCKER_BUILD_CHECKS_DIFF` to its path on the
+build step. For example, with the base commit available locally, run
+`git diff --no-color --no-ext-diff "$BASE_SHA" HEAD -- Dockerfile > "$RUNNER_TEMP/checks.diff"`
+and set the variable to `${{ runner.temp }}/checks.diff`. Use a diff against the
+same source as the build with standard unquoted `b/` destination paths.
+Annotations without locations and Dockerfiles missing from the patch are
+retained. This only affects annotations, not build results or logs.
 
 ## Troubleshooting
 

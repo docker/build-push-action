@@ -18,6 +18,7 @@ import {BuilderInfo} from '@docker/actions-toolkit/lib/types/buildx/builder.js';
 import {ConfigFile} from '@docker/actions-toolkit/lib/types/docker/docker.js';
 import {UploadResponse as UploadArtifactResponse} from '@docker/actions-toolkit/lib/types/github/artifact.js';
 
+import {filterAnnotations} from './annotations.js';
 import * as context from './context.js';
 import * as stateHelper from './state-helper.js';
 
@@ -160,7 +161,17 @@ actionsToolkit.run(
         core.debug(`annotations: ${JSON.stringify(annotations, null, 2)}`);
         if (annotations && annotations.length > 0) {
           await core.group(`Generating GitHub annotations (${annotations.length} build checks found)`, async () => {
-            for (const annotation of annotations) {
+            const diff = process.env.DOCKER_BUILD_CHECKS_DIFF;
+            let selected = annotations;
+            if (diff) {
+              try {
+                selected = filterAnnotations(annotations, fs.readFileSync(diff, 'utf8'));
+                core.info(`Keeping ${selected.length} of ${annotations.length} annotations after diff filtering`);
+              } catch {
+                core.warning('Could not read DOCKER_BUILD_CHECKS_DIFF, showing all build checks');
+              }
+            }
+            for (const annotation of selected) {
               core.warning(annotation.message, annotation);
             }
           });
