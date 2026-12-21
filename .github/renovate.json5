@@ -12,11 +12,8 @@
   "internalChecksFilter": "strict",
   "vulnerabilityAlerts": {
     "enabled": true,
+    "vulnerabilityFixStrategy": "lowest",
     "commitMessageSuffix": ""
-  },
-  "lockFileMaintenance": {
-    "enabled": true,
-    "schedule": ["at any time"]
   },
   "labels": ["dependencies", "bot"],
   "semanticCommits": "disabled",
