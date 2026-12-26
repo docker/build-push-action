@@ -34,7 +34,7 @@ env:
   # renovate: datasource=docker depName=sonatype/nexus3
   NEXUS_VERSION: 3.47.1
   # renovate: datasource=docker depName=registry
-  DISTRIBUTION_VERSION: 3.1.4
+  DISTRIBUTION_VERSION: 3.1.5
 
 jobs:
   run:
